@@ -1,0 +1,519 @@
+/* =========================================
+   1. General & Base Styles
+   ========================================= */
+:root {
+    --bg-main: #FFFFFF;
+    --bg-lavender: #F5F0FC;
+    --bg-card: #F7F3FC;
+    --bg-footer: #EEE6F8;
+    --text-heading: #493368;
+    --text-main: #35234E;
+    --text-secondary: #71647F;
+    --accent-lavender: #AA98D0;
+    --accent-hover: #927EC0;
+    --border-light: #E5D9F2;
+    --font-serif: Georgia, "Times New Roman", Times, serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+/* Visible keyboard focus states */
+a:focus-visible {
+    outline: 2px solid var(--accent-lavender);
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+/* Layout Container */
+.container {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* Shared Section Typography */
+.section-label {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+}
+
+.section-title {
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    font-weight: 400;
+    color: var(--text-heading);
+    line-height: 1.3;
+    margin-bottom: 24px;
+}
+
+/* =========================================
+   2. Navigation Bar
+   ========================================= */
+.navbar {
+    background-color: var(--bg-lavender);
+    border-bottom: 1px solid var(--border-light);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 18px;
+    padding-bottom: 18px;
+    gap: 20px;
+}
+
+.nav-brand {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    color: var(--text-heading);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: color 0.25s ease;
+}
+
+.nav-brand:hover {
+    color: var(--accent-hover);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--text-main);
+    font-size: 0.95rem;
+    padding-bottom: 4px;
+    border-bottom: 1.5px solid transparent;
+    transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.nav-link:hover {
+    color: var(--text-heading);
+    border-bottom-color: var(--accent-lavender);
+}
+
+/* =========================================
+   3. Home / Hero Section
+   ========================================= */
+.hero-section {
+    background-color: var(--bg-lavender);
+    padding: 100px 0 110px;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.hero-content {
+    text-align: left;
+}
+
+.hero-label {
+    margin-bottom: 16px;
+}
+
+.hero-title {
+    font-family: var(--font-serif);
+    font-size: 3rem;
+    font-weight: 400;
+    color: var(--text-heading);
+    line-height: 1.2;
+    margin-bottom: 22px;
+}
+
+.hero-description {
+    font-size: 1.125rem;
+    color: var(--text-main);
+    max-width: 620px;
+    margin-bottom: 36px;
+    line-height: 1.75;
+}
+
+/* =========================================
+   4. Buttons
+   ========================================= */
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 28px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 50px;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+}
+
+.btn-primary {
+    background-color: var(--accent-lavender);
+    color: #FFFFFF;
+    border: 1.5px solid var(--accent-lavender);
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-hover);
+    border-color: var(--accent-hover);
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--text-heading);
+    border: 1.5px solid var(--accent-lavender);
+}
+
+.btn-outline:hover {
+    background-color: var(--bg-main);
+    border-color: var(--text-heading);
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   5. About Me & Three Navigation Cards
+   ========================================= */
+.about-section {
+    background-color: var(--bg-main);
+    padding: 88px 0;
+}
+
+.about-content {
+    max-width: 680px;
+    margin-bottom: 52px;
+}
+
+.about-text {
+    font-size: 1.05rem;
+    color: var(--text-main);
+    line-height: 1.8;
+}
+
+.nav-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.nav-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: 14px;
+    padding: 28px 26px;
+    text-decoration: none;
+    color: var(--text-main);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.nav-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent-lavender);
+    box-shadow: 0 8px 20px rgba(73, 51, 104, 0.06);
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.card-number {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    letter-spacing: 0.08em;
+}
+
+.card-arrow {
+    font-size: 1.15rem;
+    color: var(--accent-lavender);
+    transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.nav-card:hover .card-arrow {
+    transform: translateX(4px);
+    color: var(--text-heading);
+}
+
+.card-title {
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--text-heading);
+    margin-bottom: 8px;
+}
+
+.card-desc {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* =========================================
+   6. Education Section
+   ========================================= */
+.education-section {
+    background-color: var(--bg-main);
+    padding: 20px 0 88px;
+}
+
+.education-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: 14px;
+    padding: 32px 34px;
+    max-width: 640px;
+}
+
+.education-institution {
+    font-family: var(--font-serif);
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--text-heading);
+    margin-bottom: 8px;
+}
+
+.education-degree {
+    font-size: 1.05rem;
+    color: var(--text-main);
+    margin-bottom: 6px;
+}
+
+.education-level {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+}
+
+/* =========================================
+   7. Technical Skills Section
+   ========================================= */
+.skills-section {
+    background-color: var(--bg-lavender);
+    padding: 84px 0;
+    border-top: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--border-light);
+}
+
+.skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.skill-pill {
+    background-color: var(--bg-main);
+    color: var(--text-heading);
+    border: 1px solid var(--border-light);
+    border-radius: 50px;
+    padding: 10px 24px;
+    font-size: 0.98rem;
+    font-weight: 500;
+    transition: border-color 0.25s ease, transform 0.2s ease;
+}
+
+.skill-pill:hover {
+    border-color: var(--accent-lavender);
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   8. Courses & Certifications Section
+   ========================================= */
+.courses-section {
+    background-color: var(--bg-main);
+    padding: 88px 0;
+}
+
+.courses-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 680px;
+}
+
+.course-row {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    padding: 20px 26px;
+    transition: border-color 0.25s ease;
+}
+
+.course-row:hover {
+    border-color: var(--accent-lavender);
+}
+
+.course-name {
+    font-size: 1.05rem;
+    color: var(--text-main);
+    font-weight: 500;
+}
+
+/* =========================================
+   9. Contact Section
+   ========================================= */
+.contact-section {
+    background-color: var(--bg-lavender);
+    padding: 88px 0;
+    border-top: 1px solid var(--border-light);
+}
+
+.contact-intro {
+    font-size: 1.05rem;
+    color: var(--text-main);
+    margin-bottom: 36px;
+}
+
+.contact-list {
+    max-width: 680px;
+    border-top: 1px solid var(--border-light);
+}
+
+.contact-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border-light);
+    gap: 16px;
+}
+
+.contact-label {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.contact-value {
+    font-size: 1.02rem;
+    color: var(--text-heading);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.25s ease;
+    word-break: break-word;
+}
+
+.contact-value:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* =========================================
+   10. Footer
+   ========================================= */
+.footer {
+    background-color: var(--bg-footer);
+    padding: 28px 0;
+    text-align: center;
+    border-top: 1px solid var(--border-light);
+}
+
+.footer-text {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+/* =========================================
+   11. Responsive Media Queries
+   ========================================= */
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 72px 0 80px;
+    }
+
+    .hero-title {
+        font-size: 2.35rem;
+    }
+
+    .section-title {
+        font-size: 1.75rem;
+    }
+
+    .nav-cards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-section,
+    .skills-section,
+    .courses-section,
+    .contact-section {
+        padding: 68px 0;
+    }
+
+    .education-section {
+        padding: 12px 0 68px;
+    }
+}
+
+@media (max-width: 600px) {
+    .nav-container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .nav-links {
+        gap: 16px;
+    }
+
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .hero-description {
+        font-size: 1rem;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .contact-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+}
