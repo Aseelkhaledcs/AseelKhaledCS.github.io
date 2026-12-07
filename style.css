@@ -214,15 +214,6 @@ body {
 
 /* Contact Section */
 .contact-heading {
-  margin-bottom: 8px;
-}
-
-.heading-accent {
-  width: 48px;
-  height: 3px;
-  background-color: #F4C9D6;
-  border-radius: 2px;
-  margin-left: 14px;
   margin-bottom: 14px;
 }
 
